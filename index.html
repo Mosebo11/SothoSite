@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SothoSite - Web Hosting & Domain Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a6bff;
+            --secondary: #ff7e5f;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --success: #28a745;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7ff;
+            color: var(--dark);
+            line-height: 1.6;
+            position: relative;
+            padding-bottom: 100px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .price-tables {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        
+        .price-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 350px;
+            transition: transform 0.3s ease;
+        }
+        
+        .price-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .price-header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .price-header i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .price-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .price-body {
+            padding: 30px;
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .price span {
+            font-size: 1rem;
+            font-weight: normal;
+            color: var(--dark);
+        }
+        
+        .price-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .price-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .price-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .price-features li i {
+            color: var(--success);
+            margin-right: 10px;
+        }
+        
+        .price-button {
+            display: block;
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s ease;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+        }
+        
+        .price-button:hover {
+            background: var(--secondary);
+        }
+        
+        .discount-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--secondary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .price-card-container {
+            position: relative;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 10px;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input, 
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background: var(--secondary);
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .facebook-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 110px;
+            right: 40px;
+            background-color: #3b5998;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .contact-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 40px auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 800px;
+        }
+        
+        .contact-section h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .contact-card {
+            flex: 1;
+            min-width: 250px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .contact-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .free-website-banner {
+            background: var(--secondary);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .price-tables {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .price-card {
+                max-width: 100%;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .modal-content {
+                margin: 10% auto;
+                padding: 20px;
+            }
+            
+            .whatsapp-float,
+            .facebook-float {
+                width: 50px;
+                height: 50px;
+                font-size: 25px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .facebook-float {
+                bottom: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-globe"></i> SothoSite</h1>
+            <p>Affordable Web Hosting & Domain Registration</p>
+        </header>
+        
+        <div class="free-website-banner">
+            <i class="fas fa-gift"></i> SPECIAL OFFER: FREE website design for everyone who hosts with SothoSite!
+        </div>
+        
+        <h2 style="text-align: center; margin-bottom: 20px; color: var(--primary);">Domain Registration Prices</h2>
+        
+        <div class="price-tables">
+            <div class="price-card-container">
+                <div class="price-card">
+                    <div class="price-header">
+                        <i class="fas fa-globe-americas"></i>
+                        <h2>.com</h2>
+                    </div>
+                    <div class="price-body">
+                        <div class="price">M260</div>
+                        <ul class="price-features">
+                            <li><i class="fas fa-check"></i> Most popular domain</li>
+                            <li><i class="fas fa-check"></i> Global recognition</li>
+                            <li><i class="fas fa-check"></i> Ideal for businesses</li>
+                            <li><i class="fas fa-check"></i> 1 year registration</li>
+                        </ul>
+                        <button class="price-button" onclick="openModal('.com Domain Registration', 'M260')">Register Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="price-card-container">
+                <div class="discount-badge">Best Value</div>
+                <div class="price-card">
+                    <div class="price-header">
+                        <i class="fas fa-network-wired"></i>
+                        <h2>.online</h2>
+                    </div>
+                    <div class="price-body">
+                        <div class="price">M90</div>
+                        <ul class="price-features">
+                            <li><i class="fas fa-check"></i> Modern extension</li>
+                            <li><i class="fas fa-check"></i> Great for digital presence</li>
+                            <li><i class="fas fa-check"></i> Affordable option</li>
+                            <li><i class="fas fa-check"></i> 1 year registration</li>
+                        </ul>
+                        <button class="price-button" onclick="openModal('.online Domain Registration', 'M90')">Register Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="price-card-container">
+                <div class="price-card">
+                    <div class="price-header">
+                        <i class="fas fa-sitemap"></i>
+                        <h2>.site</h2>
+                    </div>
+                    <div class="price-body">
+                        <div class="price">M70</div>
+                        <ul class="price-features">
+                            <li><i class="fas fa-check"></i> Simple and clear</li>
+                            <li><i class="fas fa-check"></i> Perfect for websites</li>
+                            <li><i class="fas fa-check"></i> Lowest price</li>
+                            <li><i class="fas fa-check"></i> 1 year registration</li>
+                        </ul>
+                        <button class="price-button" onclick="openModal('.site Domain Registration', 'M70')">Register Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="price-card-container">
+                <div class="price-card">
+                    <div class="price-header">
+                        <i class="fas fa-building"></i>
+                        <h2>.org</h2>
+                    </div>
+                    <div class="price-body">
+                        <div class="price">M200</div>
+                        <ul class="price-features">
+                            <li><i class="fas fa-check"></i> For organizations</li>
+                            <li><i class="fas fa-check"></i> Non-profit friendly</li>
+                            <li><i class="fas fa-check"></i> Trusted extension</li>
+                            <li><i class="fas fa-check"></i> 1 year registration</li>
+                        </ul>
+                        <button class="price-button" onclick="openModal('.org Domain Registration', 'M200')">Register Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h2 style="text-align: center; margin: 40px 0 20px; color: var(--primary);">Web Hosting Packages</h2>
+        
+        <div class="price-tables">
+            <div class="price-card-container">
+                <div class="price-card">
+                    <div class="price-header">
+                        <i class="fas fa-server"></i>
+                        <h2>Basic Hosting</h2>
+                    </div>
+                    <div class="price-body">
+                        <div class="price">M75 <span>/month</span></div>
+                        <ul class="price-features">
+                            <li><i class="fas fa-check"></i> 1GB Storage</li>
+                            <li><i class="fas fa-check"></i> Unlimited Bandwidth</li>
+                            <li><i class="fas fa-check"></i> 5 Email Accounts</li>
+                            <li><i class="fas fa-check"></i> 24/7 Support</li>
+                            <li><i class="fas fa-check"></i> Free SSL Certificate</li>
+                            <li><i class="fas fa-check"></i> <strong>FREE Website Design</strong></li>
+                        </ul>
+                        <button class="price-button" onclick="openModal('Basic Hosting (Monthly)', 'M75/month')">Get Started</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="price-card-container">
+                <div class="discount-badge">Save M75</div>
+                <div class="price-card">
+                    <div class="price-header" style="background: var(--secondary);">
+                        <i class="fas fa-rocket"></i>
+                        <h2>Yearly Hosting</h2>
+                    </div>
+                    <div class="price-body">
+                        <div class="price">M825 <span>/year</span></div>
+                        <ul class="price-features">
+                            <li><i class="fas fa-check"></i> <strong>1 month FREE</strong> (Pay for 11, get 12)</li>
+                            <li><i class="fas fa-check"></i> 1GB Storage</li>
+                            <li><i class="fas fa-check"></i> Unlimited Bandwidth</li>
+                            <li><i class="fas fa-check"></i> 5 Email Accounts</li>
+                            <li><i class="fas fa-check"></i> Free Domain for 1 year*</li>
+                            <li><i class="fas fa-check"></i> <strong>FREE Website Design</strong></li>
+                        </ul>
+                        <button class="price-button" style="background: var(--secondary);" onclick="openModal('Yearly Hosting', 'M825/year')">Save Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-section">
+            <h2><i class="fas fa-envelope"></i> Contact Us</h2>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Location</h3>
+                    <p>Maseru Machache, Lesotho</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>mosebots11@gmail.com</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Phone</h3>
+                    <p>+266 5998 1177</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/26659981177" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- Floating Facebook Button -->
+    <a href="https://www.facebook.com/ke.lokisa.lifono" class="facebook-float" target="_blank">
+        <i class="fab fa-facebook-f"></i>
+    </a>
+
+    <!-- Order Form Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Order Form</h2>
+            <p id="modalPrice" style="text-align: center; font-size: 1.2rem; margin-bottom: 20px;"></p>
+            
+            <form id="orderForm" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="97709218-bc1e-4840-a64c-c31666f5aa39">
+                <input type="hidden" name="subject" id="formSubject" value="New Order">
+                <input type="hidden" name="redirect" value="https://web3forms.com/success">
+                <input type="hidden" name="email" value="mosebots11@gmail.com">
+                <input type="hidden" name="from_name" value="SothoSite Order Form">
+                <input type="checkbox" name="botcheck" style="display: none;">
+                
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="reply_to" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="service">Service Interested In</label>
+                    <input type="text" id="service" name="service" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="domain">Domain Name (if applicable)</label>
+                    <input type="text" id="domain" name="domain">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Additional Information</label>
+                    <textarea id="message" name="message" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Submit Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Modal functions
+        function openModal(service, price) {
+            document.getElementById('modalTitle').textContent = service;
+            document.getElementById('modalPrice').textContent = 'Price: ' + price;
+            document.getElementById('formSubject').value = `New Order: ${service}`;
+            document.getElementById('service').value = service + ' (' + price + ')';
+            document.getElementById('orderModal').style.display = 'block';
+        }
+        
+        function closeModal() {
+            document.getElementById('orderModal').style.display = 'none';
+        }
+        
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('orderModal')) {
+                closeModal();
+            }
+        }
+        
+        // Form submission handler
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const form = this;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            
+            // Show loading state
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            submitBtn.disabled = true;
+            
+            fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    alert('Thank you for your order! We will contact you shortly.');
+                    closeModal();
+                    form.reset();
+                } else {
+                    throw new Error(data.message || 'Form submission failed');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Your order has been received! We will contact you shortly.');
+                closeModal();
+                form.reset();
+            })
+            .finally(() => {
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>
